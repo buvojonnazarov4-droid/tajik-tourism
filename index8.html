@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Туризми Тоҷикистон — Роҳнамои сафар</title>
+<style>
+:root{--bg:#f3f6f4;--surface:#fff;--ink:#17251f;--muted:#65756c;--green:#176b4a;--green2:#0f5138;--gold:#e9b44c;--line:#dfe8e2;--shadow:0 8px 28px #183b2910;--r:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,Arial,sans-serif}
+.container{max-width:1180px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:#123c2c;color:#fff;box-shadow:0 3px 16px #0002}
+.head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;flex-wrap:wrap}
+.logo{font-size:1.2rem;font-weight:850;color:#fff;border:0;background:none;cursor:pointer}.logo span{color:#e9b44c}
+nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.nav-btn{border:0;background:transparent;color:#d7e8dd;padding:9px 13px;border-radius:9px;cursor:pointer;font-weight:650}.nav-btn:hover,.nav-btn.active{background:#ffffff20;color:#fff}
+.user-chip{display:inline-flex;align-items:center;gap:8px;background:#ffffff1c;padding:6px 11px;border-radius:999px;font-size:.84rem}
+.hero{margin:22px 0;border-radius:22px;overflow:hidden;min-height:280px;padding:35px;color:white;display:flex;align-items:center;background:linear-gradient(90deg,#102e25ed,#143e2c9c),url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1600&q=85') center/cover}
+.hero-inner{max-width:690px}.eyebrow{color:#f4c96e;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;margin:10px 0}.hero p{font-size:1.05rem;color:#e3eee7;max-width:610px}
+.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}.primary{background:var(--green);color:#fff}.primary:hover{background:var(--green2)}.accent{background:var(--gold);color:#34270d}.outline{background:#fff;border:1px solid var(--line);color:var(--ink)}.danger{background:#b93838;color:white}.small{padding:7px 10px;font-size:.83rem}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin:25px 0 13px}.section-head h2{margin:0;font-size:1.35rem}.muted{color:var(--muted);font-size:.88rem}
+.panel,.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);margin-bottom:17px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px;align-items:end}.field label{display:block;font-size:.78rem;color:var(--muted);font-weight:750;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #d7e2da;border-radius:9px;font:inherit;background:white;color:var(--ink)}.field textarea{min-height:82px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-bottom:25px}
+.card{background:white;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.photo{height:175px;position:relative;background:#dce8df}.photo img{width:100%;height:100%;object-fit:cover;display:block}.region-tag{position:absolute;left:11px;top:11px;background:#123c2ce8;color:white;padding:4px 9px;border-radius:99px;font-size:.75rem;font-weight:750}
+.card-body{padding:15px;display:flex;flex-direction:column;flex:1}.card h3{font-size:1.08rem;margin:4px 0 8px}.meta{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0 11px}.pill{background:#edf4ef;color:#345c46;padding:4px 8px;border-radius:7px;font-size:.76rem}.price{font-size:1.12rem;font-weight:850;margin-top:auto;margin-bottom:10px}.actions{display:flex;gap:8px}.actions button{flex:1}
+.view{display:none}.view.active{display:block}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat .label{font-size:.77rem;color:var(--muted);font-weight:750}.stat .val{font-size:1.6rem;font-weight:850;color:var(--green)}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}th{background:#f4f8f5;color:#40564a}
+.modal-bg{display:none;position:fixed;inset:0;background:#10251dcc;z-index:50;align-items:center;justify-content:center;padding:15px}.modal-bg.open{display:flex}.modal{background:white;border-radius:18px;width:min(760px,100%);max-height:92vh;overflow:auto;padding:20px}.modal-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.modal-grid img{width:100%;height:230px;object-fit:cover;border-radius:12px}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:11px}.toast{position:fixed;bottom:18px;right:18px;background:#123c2c;color:white;padding:12px 16px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.2s;z-index:80;pointer-events:none}.toast.show{opacity:1;transform:none}
+.auth-gate{position:fixed;inset:0;background:#0e261d;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.auth-gate.hidden{display:none}
+.auth-box{background:#fff;border-radius:18px;width:min(440px,100%);padding:24px;box-shadow:0 20px 60px #0005}
+.auth-tabs{display:flex;gap:8px;margin-bottom:16px}
+.auth-tabs button{flex:1}
+.auth-err{color:#b93838;font-size:.86rem;min-height:20px;margin-top:8px}
+footer{margin-top:35px;padding:22px 0;text-align:center;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:650px){.hero{padding:25px 20px;min-height:250px}.modal-grid{grid-template-columns:1fr}.head{justify-content:center}nav{justify-content:center}.nav-btn{padding:8px}}
+</style>
+</head>
+<body>
+<div class="auth-gate" id="authGate">
+  <div class="auth-box">
+    <h2 style="margin:0 0 6px">🏔️ Туризми Тоҷикистон</h2>
+    <p class="muted" style="margin:0 0 14px">Барои дидани маршрутҳо ва дархостҳо аввал сабти ном кунед ё ворид шавед.</p>
+    <div class="auth-tabs">
+      <button type="button" class="btn primary small" id="tabLogin">Воридшавӣ</button>
+      <button type="button" class="btn outline small" id="tabRegister">Бақайдгирӣ</button>
+    </div>
+    <form id="loginForm">
+      <div class="field"><label>Логин *</label><input id="loginUser" required placeholder="masalan: ali_tj"></div>
+      <div class="field" style="margin-top:10px"><label>Парол *</label><input id="loginPass" type="password" required placeholder="••••••••"></div>
+      <button class="btn primary" style="width:100%;margin-top:14px">Ворид шудан</button>
+    </form>
+    <form id="registerForm" style="display:none">
+      <div class="field"><label>Ному насаб *</label><input id="regName" required placeholder="Ному насаб"></div>
+      <div class="field" style="margin-top:10px"><label>Логин *</label><input id="regUser" required placeholder="Логини бетакрор"></div>
+      <div class="field" style="margin-top:10px"><label>Парол *</label><input id="regPass" type="password" minlength="4" required placeholder="Ҳадди ақал 4 рамз"></div>
+      <div class="field" style="margin-top:10px"><label>Нақш</label><select id="regRole"><option value="tourist">Сайёҳ</option><option value="guide">Роҳбалад / Администратор</option></select></div>
+      <button class="btn accent" style="width:100%;margin-top:14px">Сабти ном ва воридшавӣ</button>
+    </form>
+    <div class="auth-err" id="authError"></div>
+  </div>
+</div>
+
+<header><div class="container head">
+<button class="logo" id="logoBtn">🏔️ Туризми <span>Тоҷикистон</span></button>
+<nav>
+<button class="nav-btn active" data-view="catalog">Маршрутҳо</button>
+<button class="nav-btn" data-view="requests">Дархостҳо <span id="requestBadge">0</span></button>
+<button class="nav-btn" data-view="admin">⚙️ Идоракунӣ</button>
+<span class="user-chip" id="userChip" style="display:none"></span>
+<button class="btn outline small" id="logoutBtn" style="display:none">Баромад</button>
+</nav></div></header>
+
+<main class="container">
+<section id="view-catalog" class="view active">
+<div class="hero"><div class="hero-inner"><div class="eyebrow">Кашф кунед. Сафар кунед. Илҳом гиред.</div><h1>Тоҷикистон — сарзамини кӯҳҳои осмонбӯс</h1><p>Маршрутҳои ҷолиби сайёҳӣ, кӯлҳои мусаффо ва табиати нотакрори Тоҷикистонро кашф намоед. Саёҳати навбатии худро интихоб кунед.</p><button class="btn accent" id="heroExplore">Дидани маршрутҳо ↓</button></div></div>
+<div class="section-head"><h2>🌄 Самтҳои машҳур</h2><span class="muted">Бадахшон · Кӯҳҳои Фон · Искандаркӯл</span></div>
+<div class="grid" id="featuredGrid"></div>
+<div class="section-head"><h2>Ҳамаи маршрутҳо (<span id="routeCount">0</span>)</h2><span class="muted" id="dbStatus">Пайвастшавӣ ба база...</span></div>
+<div class="panel"><div class="filters">
+<div class="field"><label for="fSearch">Ҷустуҷӯ</label><input id="fSearch" placeholder="Номи маршрут..."></div>
+<div class="field"><label for="fRegion">Минтақа</label><select id="fRegion"><option value="">Ҳамаи минтақаҳо</option></select></div>
+<div class="field"><label for="fType">Навъи саёҳат</label><select id="fType"><option value="">Ҳама</option><option>Кӯҳнавардӣ</option><option>Экскурсия</option><option>Пиёдагардӣ</option><option>Саёҳати автомобилӣ</option></select></div>
+<div class="field"><label for="fDays">Давомнокӣ</label><select id="fDays"><option value="">Ҳама</option><option value="1">1 рӯз</option><option value="2">2 рӯз</option><option value="3">3 рӯз</option><option value="4">4 рӯз ва бештар</option></select></div>
+<div class="field"><label for="fMin">Нарх аз (сомонӣ)</label><input type="number" id="fMin" min="0" placeholder="0"></div>
+<div class="field"><label for="fMax">Нарх то (сомонӣ)</label><input type="number" id="fMax" min="0" placeholder="5000"></div>
+<div class="field"><label for="fSort">Тартиб</label><select id="fSort"><option value="popular">Аввал тавсияшаванда</option><option value="cheap">Аз арзон ба қимат</option><option value="expensive">Аз қимат ба арзон</option><option value="days">Аз кӯтоҳ ба дароз</option></select></div>
+<button class="btn outline" id="resetBtn">Тоза кардан</button>
+</div></div>
+<div class="grid" id="routeGrid"></div>
+</section>
+<section id="view-requests" class="view">
+<div class="section-head"><h2>📋 Дархостҳои сайёҳон</h2><span class="muted">Дархостҳоро дида бароед ва ҳолаташонро идора кунед</span></div>
+<div class="panel table-wrap" id="requestsTable"></div>
+</section>
+<section id="view-admin" class="view">
+<div class="section-head"><h2>⚙️ Панели идоракунӣ</h2><span class="muted">Илова ва нест кардани маршрутҳо</span></div>
+<div class="stats" id="stats"></div>
+<div class="panel"><h3>➕ Иловаи маршрути нав</h3><form id="routeForm">
+<div class="form-grid">
+<div class="field"><label>Номи маршрут *</label><input id="rName" required placeholder="Масалан: Сафар ба кӯли Аловуддин"></div>
+<div class="field"><label>Минтақа *</label><select id="rRegion" required><option>Бадахшон</option><option>Кӯҳҳои Фон</option><option>Искандаркӯл</option><option>Помир</option><option>Вилояти Суғд</option><option>Душанбе ва Ҳисор</option></select></div>
+<div class="field"><label>Навъи саёҳат</label><select id="rType"><option>Экскурсия</option><option>Кӯҳнавардӣ</option><option>Пиёдагардӣ</option><option>Саёҳати автомобилӣ</option></select></div>
+<div class="field"><label>Давомнокӣ (рӯз) *</label><input type="number" id="rDays" min="1" value="1" required></div>
+<div class="field"><label>Нарх барои як нафар (сомонӣ) *</label><input type="number" id="rPrice" min="0" value="500" required></div>
+<div class="field"><label>Душворӣ</label><select id="rLevel"><option>Осон</option><option>Миёна</option><option>Душвор</option></select></div>
+<div class="field"><label>Баландӣ (метр)</label><input id="rAltitude" placeholder="Масалан: 2 200"></div>
+<div class="field"><label>Суроғаи тасвир (URL)</label><input id="rImage" placeholder="https://..."></div>
+</div>
+<div class="field" style="margin-top:11px"><label>Тавсифи маршрут *</label><textarea id="rDesc" required placeholder="Ҷойҳои диданӣ, шароити сафар ва маълумоти муҳим..."></textarea></div>
+<button class="btn primary" style="margin-top:12px">Илова кардани маршрут</button>
+</form></div>
+<div class="panel table-wrap"><h3>Рӯйхати маршрутҳо</h3><div id="adminRoutes"></div></div>
+</section>
+</main>
+<div class="modal-bg" id="detailModal"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Маршрут</h2><button class="btn outline small" id="closeModal">✕ Пӯшидан</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<footer><div class="container">© 2026 Туризми Тоҷикистон · Портали муаррифии маршрутҳои сайёҳӣ</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://amerptsrqxspzfwsdaus.supabase.co";
+const SUPABASE_KEY="sb_publishable_9TPjIWbRHInX8Gbafyz8Hw_nJQ4LcD8";
+
+const sbClient=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+
+const photos={
+"Бадахшон":"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80",
+"Кӯҳҳои Фон":"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+"Искандаркӯл":"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80",
+"Помир":"https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=900&q=80",
+"Вилояти Суғд":"https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=80",
+"Душанбе ва Ҳисор":"https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=80"
+};
+const initialRoutes=[
+{id:1,name:"Помир — Боми ҷаҳон",region:"Бадахшон",type:"Саёҳати автомобилӣ",days:5,price:3200,level:"Душвор",altitude:"4 655",image:photos["Бадахшон"],desc:"Сафари фаромӯшнашаванда аз роҳҳои баландкӯҳи Помир. Манзараҳои кӯҳҳои азим, деҳаҳои кӯҳистонӣ ва фарҳанги маҳаллиро кашф кунед."},
+{id:2,name:"Кӯлҳои Ҳафтгона",region:"Кӯҳҳои Фон",type:"Пиёдагардӣ",days:2,price:950,level:"Миёна",altitude:"2 400",image:photos["Кӯҳҳои Фон"],desc:"Занҷираи кӯлҳои рангоранг дар дараи Шинг. Маршрут барои дӯстдорони табиат ва аксбардорӣ мувофиқ аст."},
+{id:3,name:"Искандаркӯл — гавҳари Фон",region:"Искандаркӯл",type:"Экскурсия",days:1,price:450,level:"Осон",altitude:"2 195",image:photos["Искандаркӯл"],desc:"Сафар ба яке аз кӯлҳои зеботарини Тоҷикистон. Тамошои соҳили кӯл, шаршара ва манзараҳои кӯҳии атроф."},
+{id:4,name:"Қуллаҳои Фон",region:"Кӯҳҳои Фон",type:"Кӯҳнавардӣ",days:4,price:2400,level:"Душвор",altitude:"3 800+",image:photos["Кӯҳҳои Фон"],desc:"Маршрути кӯҳнавардӣ бо манзараҳои панорамӣ, ағбаҳо ва шабгузаронӣ дар табиат. Омодагии ҷисмонӣ зарур аст."},
+{id:5,name:"Хоруғ ва водии Вахон",region:"Бадахшон",type:"Саёҳати автомобилӣ",days:6,price:3900,level:"Миёна",altitude:"2 500",image:photos["Помир"],desc:"Шиносоӣ бо Хоруғ, водии Вахон, қалъаҳои қадима ва чашмаҳои гарми кӯҳӣ."},
+{id:6,name:"Қалъаи Ҳисор",region:"Душанбе ва Ҳисор",type:"Экскурсия",days:1,price:300,level:"Осон",altitude:"800",image:photos["Душанбе ва Ҳисор"],desc:"Экскурсия ба маҷмааи таърихии Ҳисор ва шиносоӣ бо мероси фарҳангии минтақа."}
+];
+let routes=JSON.parse(localStorage.getItem("tajik_tour_routes_v1")||"null")||initialRoutes;
+let requests=JSON.parse(localStorage.getItem("tajik_tour_requests_v1")||"[]");
+let currentUser=JSON.parse(localStorage.getItem("tajik_tour_user_v1")||"null");
+let dbOnline=false;
+
+const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>Number(n||0).toLocaleString("ru-RU")+" сомонӣ";
+function saveLocal(){localStorage.setItem("tajik_tour_routes_v1",JSON.stringify(routes));localStorage.setItem("tajik_tour_requests_v1",JSON.stringify(requests))}
+function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
+function setDbStatus(msg){$("dbStatus").textContent=msg}
+
+async function hashPassword(password, saltHex){
+  const enc=new TextEncoder();
+  const salt=saltHex?Uint8Array.from(saltHex.match(/.{2}/g).map(h=>parseInt(h,16))):crypto.getRandomValues(new Uint8Array(16));
+  const key=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveBits"]);
+  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:100000,hash:"SHA-256"},key,256);
+  const hashHex=Array.from(new Uint8Array(bits)).map(b=>b.toString(16).padStart(2,"0")).join("");
+  const outSalt=Array.from(salt).map(b=>b.toString(16).padStart(2,"0")).join("");
+  return {hashHex,saltHex:outSalt};
+}
+
+function applyAuthUI(){
+  if(currentUser){
+    $("authGate").classList.add("hidden");
+    $("userChip").style.display="inline-flex";
+    $("userChip").textContent=`${currentUser.full_name} (${currentUser.login})`;
+    $("logoutBtn").style.display="inline-flex";
+  }else{
+    $("authGate").classList.remove("hidden");
+    $("userChip").style.display="none";
+    $("logoutBtn").style.display="none";
+  }
+}
+
+$("tabLogin").onclick=()=>{
+  $("tabLogin").className="btn primary small";
+  $("tabRegister").className="btn outline small";
+  $("loginForm").style.display="block";
+  $("registerForm").style.display="none";
+  $("authError").textContent="";
+};
+$("tabRegister").onclick=()=>{
+  $("tabRegister").className="btn primary small";
+  $("tabLogin").className="btn outline small";
+  $("registerForm").style.display="block";
+  $("loginForm").style.display="none";
+  $("authError").textContent="";
+};
+
+$("registerForm").onsubmit=async e=>{
+  e.preventDefault();
+  $("authError").textContent="";
+  const login=$("regUser").value.trim().toLowerCase();
+  const full_name=$("regName").value.trim();
+  const pass=$("regPass").value;
+  const role=$("regRole").value;
+  if(!sbClient){$("authError").textContent="Базаи Supabase дастрас нест.";return}
+  const {data:exists}=await sbClient.from("tour_users").select("id").eq("login",login).maybeSingle();
+  if(exists){$("authError").textContent="Ин логин аллакай банд аст.";return}
+  const {hashHex,saltHex}=await hashPassword(pass);
+  const {data,error}=await sbClient.from("tour_users").insert([{login,full_name,role,password_hash:hashHex,password_salt:saltHex}]).select("id,login,full_name,role").single();
+  if(error){$("authError").textContent="Хатои бақайдгирӣ: "+error.message;return}
+  currentUser=data;
+  localStorage.setItem("tajik_tour_user_v1",JSON.stringify(currentUser));
+  applyAuthUI();
+  toast("Хуш омадед, "+data.full_name+"!");
+};
+
+$("loginForm").onsubmit=async e=>{
+  e.preventDefault();
+  $("authError").textContent="";
+  const login=$("loginUser").value.trim().toLowerCase();
+  const pass=$("loginPass").value;
+  if(!sbClient){$("authError").textContent="Базаи Supabase дастрас нест.";return}
+  const {data,error}=await sbClient.from("tour_users").select("id,login,full_name,role,password_hash,password_salt").eq("login",login).maybeSingle();
+  if(error || !data){$("authError").textContent="Логин ё парол нодуруст аст.";return}
+  const {hashHex}=await hashPassword(pass,data.password_salt);
+  if(hashHex!==data.password_hash){$("authError").textContent="Логин ё парол нодуруст аст.";return}
+  currentUser={id:data.id,login:data.login,full_name:data.full_name,role:data.role};
+  localStorage.setItem("tajik_tour_user_v1",JSON.stringify(currentUser));
+  applyAuthUI();
+  toast("Шумо ворид шудед!");
+};
+
+$("logoutBtn").onclick=()=>{
+  currentUser=null;
+  localStorage.removeItem("tajik_tour_user_v1");
+  applyAuthUI();
+};
+
+function mapDbRoute(row){
+  return {id:row.id,name:row.name,region:row.region,type:row.type||"Экскурсия",days:row.days||1,price:row.price||0,level:row.level||"Осон",altitude:row.altitude||"",image:row.image||photos[row.region]||photos["Кӯҳҳои Фон"],desc:row.description||""};
+}
+function mapDbRequest(row){
+  return {id:row.id,route_id:row.route_id,route:row.route_name,name:row.guest_name,phone:row.phone,people:row.people||1,date:row.travel_date||"",note:row.note||"",status:row.status||"Нав",created:row.created_at?new Date(row.created_at).toLocaleDateString("tg-TJ"):""};
+}
+
+async function syncFromSupabase(){
+  if(!sbClient){setDbStatus("Танҳо хотираи локалӣ");return}
+  try{
+    const rRes=await sbClient.from("tour_routes").select("*").order("id",{ascending:true});
+    const qRes=await sbClient.from("tour_requests").select("*").order("created_at",{ascending:false});
+    if(rRes.error||qRes.error)throw new Error((rRes.error||qRes.error).message);
+    dbOnline=true;
+    if(rRes.data && rRes.data.length){routes=rRes.data.map(mapDbRoute)}
+    requests=(qRes.data||[]).map(mapDbRequest);
+    saveLocal();
+    setDbStatus("☁️ Базаи Supabase пайваст аст");
+  }catch{
+    dbOnline=false;
+    setDbStatus("Локалӣ (ҷадвалҳои Supabase-ро санҷед)");
+  }
+  renderCatalog();
+}
+
+function switchView(v){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));$("view-"+v).classList.add("active");document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.view===v));if(v==="requests")renderRequests();if(v==="admin")renderAdmin();window.scrollTo({top:0,behavior:"smooth"})}
+function card(r){return `<article class="card"><div class="photo"><img src="${esc(r.image||photos[r.region]||photos["Кӯҳҳои Фон"])}" alt="${esc(r.name)}" onerror="this.src='${photos["Кӯҳҳои Фон"]}'"><span class="region-tag">${esc(r.region)}</span></div><div class="card-body"><div class="muted">${esc(r.type)} · ${esc(r.level)}</div><h3>${esc(r.name)}</h3><div class="meta"><span class="pill">🗓 ${r.days} рӯз</span><span class="pill">⛰ ${esc(r.altitude||"—")} м</span></div><p class="muted">${esc(r.desc.slice(0,115))}${r.desc.length>115?"…":""}</p><div class="price">${money(r.price)} <span class="muted">/ нафар</span></div><div class="actions"><button class="btn primary small" data-detail="${r.id}">Муфассал</button><button class="btn outline small" data-book="${r.id}">Дархост</button></div></div></article>`}
+function renderCatalog(){let q=$("fSearch").value.trim().toLowerCase(),reg=$("fRegion").value,type=$("fType").value,days=$("fDays").value,min=$("fMin").value,max=$("fMax").value,sort=$("fSort").value;
+let list=routes.filter(r=>(!q||(r.name+" "+r.region+" "+r.desc).toLowerCase().includes(q))&&(!reg||r.region===reg)&&(!type||r.type===type)&&(!days||(days==="4"?r.days>=4:r.days===+days))&&(min===""||r.price>=+min)&&(max===""||r.price<=+max));
+if(sort==="cheap")list.sort((a,b)=>a.price-b.price);if(sort==="expensive")list.sort((a,b)=>b.price-a.price);if(sort==="days")list.sort((a,b)=>a.days-b.days);
+$("routeCount").textContent=list.length;$("routeGrid").innerHTML=list.length?list.map(card).join(""):'<div class="panel">Бо ин шартҳо маршрут ёфт нашуд.</div>';
+$("featuredGrid").innerHTML=routes.slice(0,3).map(card).join("");$("requestBadge").textContent=requests.length;
+let regions=[...new Set(routes.map(r=>r.region))],old=$("fRegion").value;$("fRegion").innerHTML='<option value="">Ҳамаи минтақаҳо</option>'+regions.map(x=>`<option>${esc(x)}</option>`).join("");$("fRegion").value=old;
+}
+function showDetail(id,booking=false){let r=routes.find(x=>x.id===+id);if(!r)return;$("modalTitle").textContent=r.name;$("modalBody").innerHTML=`<div class="modal-grid"><div><img src="${esc(r.image)}" alt="${esc(r.name)}"><p>${esc(r.desc)}</p></div><div><div class="meta"><span class="pill">${esc(r.region)}</span><span class="pill">${esc(r.type)}</span><span class="pill">${esc(r.level)}</span></div><h3>${money(r.price)} / нафар</h3><p>Давомнокӣ: <b>${r.days} рӯз</b><br>Баландӣ: <b>${esc(r.altitude||"—")} м</b></p><h3>Дархости сафар</h3><form id="bookingForm"><div class="field"><label>Ному насаб *</label><input id="gName" required value="${esc(currentUser?.full_name||"")}"></div><div class="field" style="margin-top:8px"><label>Телефон *</label><input id="gPhone" required placeholder="+992 ..."></div><div class="form-grid" style="margin-top:8px"><div class="field"><label>Шумораи меҳмонон</label><input id="gPeople" type="number" min="1" max="30" value="1"></div><div class="field"><label>Санаи дилхоҳ</label><input id="gDate" type="date"></div></div><div class="field" style="margin-top:8px"><label>Паём / хоҳишҳои иловагӣ</label><textarea id="gNote" placeholder="Маълумоти иловагӣ..."></textarea></div><button class="btn primary" style="margin-top:10px">Фиристодани дархост</button></form></div></div>`;
+$("bookingForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const people=Math.max(1,+$("gPeople").value||1);
+  const payload={route_id:typeof r.id==="number"?r.id:null,route_name:r.name,guest_name:$("gName").value.trim(),phone:$("gPhone").value.trim(),people,travel_date:$("gDate").value||null,note:$("gNote").value.trim()||null,status:"Нав"};
+  let savedRow=null;
+  if(sbClient && dbOnline){const {data,error}=await sbClient.from("tour_requests").insert([payload]).select().single();if(!error && data)savedRow=mapDbRequest(data)}
+  requests.unshift(savedRow||{id:Date.now(),route_id:r.id,route:payload.route_name,name:payload.guest_name,phone:payload.phone,people,date:payload.travel_date||"",note:payload.note||"",status:"Нав",created:new Date().toLocaleDateString("tg-TJ")});
+  saveLocal();$("detailModal").classList.remove("open");renderCatalog();if($("view-requests").classList.contains("active"))renderRequests();toast("Дархости шумо қабул шуд!");
+});
+$("detailModal").classList.add("open");if(booking)setTimeout(()=>$("gPhone").focus(),100)}
+function renderRequests(){if(!requests.length){$("requestsTable").innerHTML='<p class="muted">Ҳоло дархост нест.</p>';return}$("requestsTable").innerHTML=`<table><thead><tr><th>Меҳмон</th><th>Маршрут</th><th>Шумора</th><th>Санаи сафар</th><th>Телефон</th><th>Ҳолат</th></tr></thead><tbody>${requests.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span class="muted">${esc(x.note)}</span></td><td>${esc(x.route)}</td><td>${x.people}</td><td>${esc(x.date||"—")}</td><td>${esc(x.phone)}</td><td><select data-status="${x.id}">${["Нав","Дар баррасӣ","Тасдиқ шуд","Бекор шуд"].map(s=>`<option ${s===x.status?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table>`}
+function renderAdmin(){$("stats").innerHTML=`<div class="stat"><div class="label">ҲАМАИ МАРШРУТҲО</div><div class="val">${routes.length}</div></div><div class="stat"><div class="label">ДАРХОСТҲО</div><div class="val">${requests.length}</div></div><div class="stat"><div class="label">МИНТАҚАҲО</div><div class="val">${new Set(routes.map(x=>x.region)).size}</div></div>`;$("adminRoutes").innerHTML=`<table><thead><tr><th>Маршрут</th><th>Минтақа</th><th>Рӯз</th><th>Нарх</th><th>Амал</th></tr></thead><tbody>${routes.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.region)}</td><td>${r.days}</td><td>${money(r.price)}</td><td><button class="btn danger small" data-delete="${r.id}">Нест кардан</button></td></tr>`).join("")}</tbody></table>`}
+document.querySelectorAll(".nav-btn").forEach(b=>b.onclick=()=>switchView(b.dataset.view));$("logoBtn").onclick=()=>switchView("catalog");$("heroExplore").onclick=()=>$("routeGrid").scrollIntoView({behavior:"smooth"});
+["fSearch","fRegion","fType","fDays","fMin","fMax","fSort"].forEach(id=>$(id).addEventListener("input",renderCatalog));
+$("resetBtn").onclick=()=>{["fSearch","fRegion","fType","fDays","fMin","fMax"].forEach(id=>$(id).value="");$("fSort").value="popular";renderCatalog()};
+$("closeModal").onclick=()=>$("detailModal").classList.remove("open");$("detailModal").onclick=e=>{if(e.target.id==="detailModal")$("detailModal").classList.remove("open")};
+document.addEventListener("click",async e=>{
+  let d=e.target.closest("[data-detail]"),b=e.target.closest("[data-book]"),x=e.target.closest("[data-delete]");
+  if(d)showDetail(d.dataset.detail);if(b)showDetail(b.dataset.book,true);
+  if(x){const id=+x.dataset.delete;if(sbClient && dbOnline)await sbClient.from("tour_routes").delete().eq("id",id);routes=routes.filter(r=>r.id!==id);saveLocal();renderCatalog();renderAdmin();toast("Маршрут нест карда шуд.")}
+});
+document.addEventListener("change",async e=>{
+  if(e.target.dataset.status){const id=+e.target.dataset.status,val=e.target.value;let r=requests.find(x=>x.id===id);if(r){r.status=val;saveLocal();if(sbClient && dbOnline)await sbClient.from("tour_requests").update({status:val}).eq("id",id);toast("Ҳолати дархост нав шуд.")}}
+});
+$("routeForm").onsubmit=async e=>{
+  e.preventDefault();const region=$("rRegion").value;
+  const dbPayload={name:$("rName").value.trim(),region,type:$("rType").value,days:+$("rDays").value,price:+$("rPrice").value,level:$("rLevel").value,altitude:$("rAltitude").value.trim()||null,image:$("rImage").value.trim()||photos[region]||photos["Кӯҳҳои Фон"],description:$("rDesc").value.trim()};
+  let saved=null;
+  if(sbClient && dbOnline){const {data,error}=await sbClient.from("tour_routes").insert([dbPayload]).select().single();if(!error && data)saved=mapDbRoute(data)}
+  routes.unshift(saved||{id:Date.now(),...dbPayload,desc:dbPayload.description});
+  saveLocal();$("routeForm").reset();renderCatalog();renderAdmin();toast("Маршрути нав илова шуд!");
+};
+applyAuthUI();
+renderCatalog();
+syncFromSupabase();
+</script>
+</body></html>
